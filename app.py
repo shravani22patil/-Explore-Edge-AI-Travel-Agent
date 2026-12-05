@@ -969,40 +969,44 @@ elif page == "🗺️ Map":
                 icon=folium.Icon(color=colors[idx % len(colors)], icon=landmark.get("icon", "info-sign"))
             ).add_to(m)
         
+
         # Display map
         st_folium(m, width=None, height=500)
-        
-       # Show landmarks list
-       # Show landmarks list
-if landmarks:
-    st.markdown("---")
-    st.markdown(
-        '<h2 class="sub-header">📍 Key Locations in Your Itinerary</h2>',
-        unsafe_allow_html=True
-    )
 
-    num_cols = min(len(landmarks), 5)
-    cols = st.columns(num_cols)
+        # Show landmarks list
+        if landmarks:
+            st.markdown("---")
+            st.markdown(
+                '<h2 class="sub-header">📍 Key Locations in Your Itinerary</h2>',
+                unsafe_allow_html=True
+            )
 
-    for idx, landmark in enumerate(landmarks):
-        with cols[idx % num_cols]:
-            landmark_name = landmark.get("name", "Unknown location")
+            num_cols = min(len(landmarks), 5)
+            cols = st.columns(num_cols)
 
-            st.markdown(f"""
-                <div style="
-                    background-color: #1E3A5F;
-                    padding: 1rem;
-                    border-radius: 8px;
-                    text-align: center;
-                    margin-bottom: 0.5rem;
-                    border: 1px solid #2C5282;
-                ">
-                    <div style="font-size: 1.5rem; margin-bottom: 5px;">📍</div>
-                    <div style="font-weight: 600; font-size: 0.9rem; color: #FFFFFF !important;">
-                        {landmark_name}
-                    </div>
-                </div>
-            """, unsafe_allow_html=True)
+            for idx, landmark in enumerate(landmarks):
+                with cols[idx % num_cols]:
+                    landmark_name = landmark.get("name", "Unknown location")
+
+                    st.markdown(f"""
+                        <div style="
+                            background-color: #1E3A5F;
+                            padding: 1rem;
+                            border-radius: 8px;
+                            text-align: center;
+                            margin-bottom: 0.5rem;
+                            border: 1px solid #2C5282;
+                        ">
+                            <div style="font-size: 1.5rem; margin-bottom: 5px;">📍</div>
+                            <div style="font-weight: 600; font-size: 0.9rem; color: #FFFFFF !important;">
+                                {landmark_name}
+                            </div>
+                        </div>
+                    """, unsafe_allow_html=True)
+
+    else:
+        st.info("Generate an itinerary first to view its map.")
+
     else:
         # No itinerary generated yet
          # Look for this section around line 598
