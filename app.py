@@ -1006,8 +1006,6 @@ elif page == "🗺️ Map":
 
     else:
         st.info("Generate an itinerary first to view its map.")
-
-    else:
         # No itinerary generated yet
          # Look for this section around line 598
           st.markdown(f"""
