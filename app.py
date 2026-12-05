@@ -1008,7 +1008,7 @@ elif page == "🗺️ Map":
         st.info("Generate an itinerary first to view its map.")
         # No itinerary generated yet
          # Look for this section around line 598
-          st.markdown(f"""
+        st.markdown(f"""
                <div style="background-color: #1E3A5F; padding: 1rem; border-radius: 8px; text-align: center; margin-bottom: 0.5rem; border: 1px solid #2C5282;">
                      <div style="font-size: 1.5rem; margin-bottom: 5px;">📍</div>
                <div style="font-weight: 600; font-size: 0.9rem; color: #FFFFFF !important;">{landmark['name']}</div>
